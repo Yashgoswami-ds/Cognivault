@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cognivault Phase 1 - Interview Guide</title>
+  <style>
+    :root {
+      --navy: #14263d;
+      --blue: #1769aa;
+      --teal: #0d817a;
+      --ink: #263445;
+      --muted: #5d6b79;
+      --line: #d7e0e9;
+      --pale: #f2f6fa;
+      --green: #177447;
+      --amber: #8a5b00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #e8edf2;
+      font: 10pt/1.48 "Segoe UI", Arial, sans-serif;
+    }
+    main { max-width: 900px; margin: 24px auto; }
+    .page {
+      min-height: 258mm;
+      padding: 18mm 19mm 17mm;
+      margin: 0 auto 18px;
+      background: white;
+      box-shadow: 0 3px 18px #20304018;
+      position: relative;
+      break-after: page;
+    }
+    .page:last-child { break-after: auto; }
+    h1, h2, h3 { color: var(--navy); line-height: 1.2; }
+    h1 { font-size: 30pt; margin: 9mm 0 4mm; letter-spacing: -.5px; }
+    h2 { font-size: 19pt; margin: 0 0 5mm; }
+    h3 { font-size: 12pt; margin: 5mm 0 2mm; }
+    p { margin: 2mm 0; }
+    ul, ol { margin: 2mm 0 3mm; padding-left: 6mm; }
+    li { margin: 1.2mm 0; }
+    code, pre { font-family: Consolas, "Courier New", monospace; }
+    code { color: #174b75; overflow-wrap: anywhere; }
+    pre {
+      margin: 2mm 0 3mm;
+      padding: 3mm 4mm;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #f6f8fa;
+      color: #1b3349;
+      font-size: 8.2pt;
+      line-height: 1.38;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2.5mm 0 4mm;
+      font-size: 8.8pt;
+    }
+    th {
+      color: white;
+      background: var(--navy);
+      text-align: left;
+      font-weight: 600;
+    }
+    th, td { padding: 2.1mm 2.5mm; vertical-align: top; border: 1px solid var(--line); }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .eyebrow { color: var(--teal); text-transform: uppercase; letter-spacing: 1.8px; font-size: 9pt; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 14pt; max-width: 145mm; }
+    .rule { height: 2px; width: 30mm; background: var(--teal); margin: 7mm 0; }
+    .pill {
+      display: inline-block; padding: 1.2mm 3mm; margin: 1mm 1mm 1mm 0;
+      border-radius: 20px; background: #eaf3fb; color: #155c91; font-size: 8.5pt; font-weight: 600;
+    }
+    .callout {
+      border-left: 3px solid var(--blue); padding: 3mm 4mm; margin: 3mm 0;
+      background: var(--pale);
+    }
+    .good { border-left-color: var(--green); background: #eff8f2; }
+    .caution { border-left-color: #d49a1d; background: #fff8e8; }
+    .muted { color: var(--muted); }
+    .small { font-size: 8.2pt; }
+    .cover {
+      min-height: 258mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(150deg, #fff 0%, #fff 57%, #edf5f8 100%);
+    }
+    .cover-band {
+      margin: 11mm -19mm 0;
+      padding: 9mm 19mm;
+      background: var(--navy);
+      color: white;
+    }
+    .cover-band strong { color: #84ded4; }
+    .cover-meta { color: var(--muted); font-size: 9pt; }
+    .footer {
+      position: absolute; bottom: 8mm; left: 19mm; right: 19mm;
+      display: flex; justify-content: space-between; color: #73808c; font-size: 8pt;
+      border-top: 1px solid var(--line); padding-top: 2mm;
+    }
+    .flow {
+      display: flex; align-items: stretch; gap: 2mm; margin: 4mm 0;
+    }
+    .flow div {
+      flex: 1; padding: 3mm 2mm; text-align: center; border: 1px solid var(--line);
+      border-radius: 4px; background: #f7fafd; color: var(--navy); font-weight: 600;
+      font-size: 8.5pt;
+    }
+    .flow b { align-self: center; color: var(--teal); }
+    .status { color: var(--green); font-weight: 700; }
+    .number { color: var(--teal); font-weight: 700; }
+    @page { size: A4; margin: 0; }
+    @media print {
+      body { background: white; font-size: 9.5pt; }
+      main { max-width: none; margin: 0; }
+      .page { width: 210mm; min-height: 297mm; margin: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section class="page cover">
+    <div>
+      <div class="eyebrow">Cognivault | Backend Engineering</div>
+      <h1>Phase 1<br>Interview Guide</h1>
+      <div class="rule"></div>
+      <p class="subtitle">Tenant foundation, registration, password security, JWT authentication and tenant-scoped user access.</p>
+      <p class="cover-meta">A practical guide to what was built, how requests flow, how to run it, and how to explain the design in an interview.</p>
+      <div style="margin-top:9mm">
+        <span class="pill">Java 17</span>
+        <span class="pill">Spring Boot 4</span>
+        <span class="pill">Spring Security</span>
+        <span class="pill">PostgreSQL 16</span>
+        <span class="pill">Flyway</span>
+        <span class="pill">JWT</span>
+      </div>
+    </div>
+    <div>
+      <div class="cover-band">
+        <strong>Phase 1 outcome</strong><br>
+        A tenant can be created, its first user becomes its administrator, and users can authenticate with short-lived access tokens. Tenant administrators can list users only within their own tenant.
+      </div>
+      <p class="cover-meta" style="margin-top:7mm">Current local verification: PostgreSQL 16.15 connected; Flyway validated migrations V1 and V2; application started on port 8081.</p>
+      <p class="cover-meta">Interview reminder: describe the behavior that exists today, then distinguish it from production improvements that are not yet implemented.</p>
+    </div>
+    <div class="footer"><span>COGNIVAULT / PHASE 1</span><span>Architecture • APIs • Security • Verification</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">01 / System overview</div>
+    <h2>What Phase 1 delivers</h2>
+    <p>Phase 1 establishes the backend identity and tenant boundary. It provides tenant CRUD, tenant-aware registration, login, signed access/refresh JWTs, a current-user endpoint and a tenant-user listing endpoint.</p>
+    <div class="flow">
+      <div>HTTP client<br><span class="muted">Postman / UI</span></div><b>→</b>
+      <div>Spring Security<br><span class="muted">JWT filter</span></div><b>→</b>
+      <div>Controllers<br><span class="muted">REST / validation</span></div><b>→</b>
+      <div>Services + JPA<br><span class="muted">rules / repositories</span></div><b>→</b>
+      <div>PostgreSQL<br><span class="muted">Flyway schema</span></div>
+    </div>
+    <h3>Responsibilities by layer</h3>
+    <table>
+      <thead><tr><th>Layer</th><th>Phase 1 responsibility</th></tr></thead>
+      <tbody>
+        <tr><td>Controller</td><td>Maps HTTP routes and JSON to service calls; applies request validation and response status.</td></tr>
+        <tr><td>Service</td><td>Tenant CRUD rules and registration business rules; uses transactions.</td></tr>
+        <tr><td>Repository</td><td>Spring Data JPA queries for tenants, users and roles.</td></tr>
+        <tr><td>Security</td><td>Stateless request authorization, password verification, JWT parsing and authentication context.</td></tr>
+        <tr><td>Database</td><td>Persistent PostgreSQL data; Flyway V1/V2 own schema changes.</td></tr>
+      </tbody>
+    </table>
+    <h3>Technology choices — why they fit</h3>
+    <ul>
+      <li><strong>PostgreSQL:</strong> relational integrity for tenant, user and role relationships.</li>
+      <li><strong>Flyway:</strong> ordered, repeatable schema history instead of relying on Hibernate to mutate production schema.</li>
+      <li><strong>Spring Data JPA:</strong> repository-based persistence for straightforward CRUD and lookups.</li>
+      <li><strong>BCrypt:</strong> adaptive one-way password hashing; the raw password is never stored.</li>
+      <li><strong>JWT + stateless security:</strong> each API request carries its access token, so the server does not need an HTTP session.</li>
+    </ul>
+    <div class="callout"><strong>Short interview explanation:</strong> “Phase 1 builds the tenant-aware identity foundation. Authentication establishes who the caller is; authorization checks the caller's role and tenant before returning tenant-owned data.”</div>
+    <div class="footer"><span>COGNIVAULT / PHASE 1</span><span>System overview</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">02 / Data model</div>
+    <h2>Database and migrations</h2>
+    <table>
+      <thead><tr><th>Table</th><th>Purpose and important constraints</th></tr></thead>
+      <tbody>
+        <tr><td><code>tenants</code></td><td>Tenant name, unique slug, status and timestamps. Status is constrained to ACTIVE, INACTIVE or SUSPENDED.</td></tr>
+        <tr><td><code>users</code></td><td>User identity and BCrypt password hash. Each user belongs to one tenant; email is unique; enabled controls whether the account can authenticate.</td></tr>
+        <tr><td><code>roles</code></td><td>Unique role names: TENANT_ADMIN, USER and SUPER_ADMIN.</td></tr>
+        <tr><td><code>user_roles</code></td><td>Join table for the many-to-many user/role relationship. A composite key prevents duplicate role assignments.</td></tr>
+      </tbody>
+    </table>
+    <h3>Relationship sketch</h3>
+    <pre>Tenant 1 ───── * User * ───── * Role
+                     user_roles</pre>
+    <p>A tenant can have many users. Users and roles are connected through a join table so a user can have multiple roles without storing role names as a comma-separated field.</p>
+    <h3>Flyway history</h3>
+    <ul>
+      <li><strong>V1 — tenants:</strong> creates the tenants table, unique slug, allowed-status check and timestamps.</li>
+      <li><strong>V2 — users and roles:</strong> creates roles, users and user_roles; adds tenant/user/role foreign keys; inserts the three standard roles.</li>
+    </ul>
+    <div class="callout good"><strong>Observed runtime evidence:</strong> Spring Boot connected to PostgreSQL 16.15. Flyway reported “Successfully validated 2 migrations,” schema version 2 and “No migration necessary.”</div>
+    <h3>Configuration facts</h3>
+    <ul>
+      <li>Default JDBC target is PostgreSQL at <code>localhost:5433/cognivault</code>; Docker maps host port 5433 to container port 5432. The password is supplied through <code>DB_PASSWORD</code>, not committed.</li>
+      <li><code>spring.jpa.hibernate.ddl-auto=none</code> leaves schema ownership to Flyway.</li>
+      <li>Tests use an in-memory H2 database and a separate test profile; Flyway is disabled there and Hibernate creates/drops the test schema.</li>
+      <li>The JWT signing secret comes from the environment variable <code>JWT_SECRET</code>, not a committed application property.</li>
+    </ul>
+    <div class="footer"><span>COGNIVAULT / PHASE 1</span><span>Data model and schema</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">03 / REST API reference</div>
+    <h2>Endpoints and access</h2>
+    <p>Base URL used in the latest local run: <code>http://localhost:8081</code>. The configured default port is 8080; 8081 was selected because 8080 was already occupied.</p>
+    <table>
+      <thead><tr><th>Method + path</th><th>Access</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>POST /api/v1/tenants</code></td><td>Public</td><td>Create tenant; returns 201. Body: <code>{"name":"Acme","slug":"acme"}</code>.</td></tr>
+        <tr><td><code>GET /api/v1/tenants</code></td><td>JWT required</td><td>List tenants.</td></tr>
+        <tr><td><code>GET /api/v1/tenants/{id}</code></td><td>JWT required</td><td>Get one tenant.</td></tr>
+        <tr><td><code>PUT /api/v1/tenants/{id}</code></td><td>JWT required</td><td>Update tenant name/slug.</td></tr>
+        <tr><td><code>DELETE /api/v1/tenants/{id}</code></td><td>JWT required</td><td>Delete tenant; returns 204.</td></tr>
+        <tr><td><code>POST /api/v1/auth/register</code></td><td>Public route; business rules apply</td><td>Register the first tenant admin, or a tenant user when called by that tenant's admin.</td></tr>
+        <tr><td><code>POST /api/v1/auth/login</code></td><td>Public</td><td>Verify credentials and issue an access/refresh token pair.</td></tr>
+        <tr><td><code>POST /api/v1/auth/refresh</code></td><td>Public route; requires refresh Bearer token</td><td>Validate refresh token and issue a new pair.</td></tr>
+        <tr><td><code>GET /api/v1/users/me</code></td><td>JWT required</td><td>Return the authenticated user's profile and role names.</td></tr>
+        <tr><td><code>GET /api/v1/users/tenant/{tenantId}</code></td><td>TENANT_ADMIN or SUPER_ADMIN</td><td>List users for a tenant; tenant admins are restricted to their own tenant.</td></tr>
+        <tr><td><code>GET /actuator/health</code></td><td>Public</td><td>Health endpoint.</td></tr>
+      </tbody>
+    </table>
+    <h3>Validation and response shape</h3>
+    <ul>
+      <li>Tenant name and slug are required; slug accepts lowercase letters, numbers and single hyphen separators.</li>
+      <li>Registration requires tenantId, name, valid email and an 8–72 character password.</li>
+      <li>User responses include id, tenantId, name, email, role names and createdAt. They do not include the password/hash.</li>
+      <li>Auth responses include accessToken, refreshToken, tokenType (“Bearer”) and expiresIn seconds.</li>
+    </ul>
+    <div class="callout caution"><strong>Authorization detail:</strong> tenant GET/PUT/DELETE routes currently require authentication, but the code does not add an admin-only role check to those tenant CRUD operations. The user-list endpoint has an explicit role and tenant boundary.</div>
+    <div class="footer"><span>COGNIVAULT / PHASE 1</span><span>REST API reference</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">04 / Authentication flow</div>
+    <h2>Registration → login → API → refresh</h2>
+    <h3>1. Create tenant, then register its first user</h3>
+    <pre>POST /api/v1/tenants
+{"name":"Acme","slug":"acme"}
+
+POST /api/v1/auth/register
+{"tenantId":1,"name":"Admin User","email":"admin@example.com","password":"change-me-123"}</pre>
+    <p>Tenant must exist and be ACTIVE. If it has no users, the registrant receives TENANT_ADMIN. Later registrations require an authenticated TENANT_ADMIN from that same tenant and create a USER. Email is trimmed and normalized to lowercase before saving.</p>
+    <h3>2. Password is hashed, never stored as supplied</h3>
+    <p>Registration calls Spring's <code>PasswordEncoder</code> backed by BCrypt. Login delegates to Spring Security's <code>AuthenticationManager</code>, which loads the user and compares the submitted password to the stored BCrypt hash. A wrong password returns 401.</p>
+    <h3>3. Login issues two signed JWTs</h3>
+    <pre>POST /api/v1/auth/login
+{"email":"admin@example.com","password":"change-me-123"}
+
+200 OK
+{"accessToken":"...","refreshToken":"...","tokenType":"Bearer","expiresIn":900}</pre>
+    <ul>
+      <li>Access token lifetime: 900,000 ms = 15 minutes.</li>
+      <li>Refresh token lifetime: 604,800,000 ms = 7 days.</li>
+      <li>Both tokens carry the email subject and a <code>type</code> claim (“access” or “refresh”), plus issued/expiry timestamps.</li>
+      <li>The signing key is decoded from Base64 <code>JWT_SECRET</code>; use a random secret of at least 32 bytes.</li>
+    </ul>
+    <h3>4. Access a protected route</h3>
+    <pre>GET /api/v1/users/me
+Authorization: Bearer &lt;accessToken&gt;</pre>
+    <p>The JWT filter verifies the signature and access-token type, reloads the user, checks expiry/enabled status and stores the authentication in Spring Security's request context. The controller returns the profile for that authenticated email.</p>
+    <h3>5. Refresh</h3>
+    <pre>POST /api/v1/auth/refresh
+Authorization: Bearer &lt;refreshToken&gt;</pre>
+    <p>The refresh controller reloads the current user and checks the signature, subject, refresh type, expiry and enabled state. It then returns a new access/refresh pair.</p>
+    <div class="callout"><strong>Why distinguish token types?</strong> A valid refresh token must not be accepted as an access token. The explicit type claim makes each endpoint enforce the intended token use.</div>
+    <div class="footer"><span>COGNIVAULT / PHASE 1</span><span>Authentication lifecycle</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">05 / Security and verification</div>
+    <h2>Authorization, failures and tests</h2>
+    <h3>Tenant isolation and role checks</h3>
+    <ol>
+      <li><code>@EnableMethodSecurity</code> enables method-level authorization.</li>
+      <li><code>@PreAuthorize("hasAnyRole('TENANT_ADMIN', 'SUPER_ADMIN')")</code> limits the user-list method to these roles. Spring maps these role names to <code>ROLE_...</code> authorities.</li>
+      <li>The controller looks up the caller's persisted user record. A TENANT_ADMIN can list users only when the requested tenantId equals the caller's tenantId.</li>
+      <li>SUPER_ADMIN passes the role check and bypasses the same-tenant comparison.</li>
+      <li>User roles are loaded from the database on authenticated requests, rather than being embedded in the JWT. Role changes therefore take effect after the next request's user reload.</li>
+    </ol>
+    <h3>HTTP failure behavior</h3>
+    <table>
+      <thead><tr><th>Status</th><th>Typical Phase 1 case</th></tr></thead>
+      <tbody>
+        <tr><td>400</td><td>Request validation failure or invalid business input.</td></tr>
+        <tr><td>401</td><td>Missing/invalid access token on protected route; bad login credentials.</td></tr>
+        <tr><td>403</td><td>Authenticated caller lacks the required role or tries to access another tenant's user list.</td></tr>
+        <tr><td>404</td><td>Requested tenant is not found.</td></tr>
+        <tr><td>409</td><td>Duplicate tenant slug/email or conflicting business state.</td></tr>
+      </tbody>
+    </table>
+    <p><code>GlobalExceptionHandler</code> returns a consistent error response containing timestamp, status, error, message and path. Authentication entry-point behavior is configured as 401; authorization denial is 403.</p>
+    <h3>Verification evidence</h3>
+    <ul>
+      <li><code>mvnw.cmd test</code>: 2 tests passed, including the app context and one auth/tenant integration flow.</li>
+      <li>The integration flow verifies first-user TENANT_ADMIN registration, BCrypt hash matching, wrong-password rejection, login tokens, authenticated <code>/me</code>, refresh, same-tenant user listing, cross-tenant denial and invalid access-token rejection.</li>
+      <li>Manual PostgreSQL run: connection to PostgreSQL 16.15 succeeded; Flyway validated two migrations and found schema version 2 current; Tomcat started on port 8081.</li>
+    </ul>
+    <div class="callout caution"><strong>Test coverage still worth adding:</strong> the integration test does not yet assert that an ordinary USER receives 403 from the tenant-user listing endpoint. The controller has the role annotation, but this particular denial case is not explicitly covered by the current test.</div>
+    <div class="footer"><span>COGNIVAULT / PHASE 1</span><span>Security and verification</span></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">06 / Runbook and interview prep</div>
+    <h2>Run locally and explain the design</h2>
+    <h3>Start PostgreSQL and the backend (PowerShell)</h3>
+    <pre>    # From the Cognivault repository root. Use your local DB password;
+    # keep it in the environment, never in a committed file.
+    $env:POSTGRES_PASSWORD = Read-Host "Local Postgres password"
+    $env:DB_PASSWORD = $env:POSTGRES_PASSWORD
+docker compose up -d
+cd backend
+
+# Generate a temporary random Base64 JWT key for this PowerShell session
+$bytes = New-Object byte[] 32
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($bytes)
+$rng.Dispose()
+$env:JWT_SECRET = [Convert]::ToBase64String($bytes)
+
+# 8080 was occupied in the verified run, so use 8081
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.arguments=--server.port=8081"</pre>
+    <p>Use the same local DB password that initialized an existing Docker volume; changing the environment variable does not change a database user's password inside an already initialized volume. Look for PostgreSQL connection success, Flyway schema version 2 and “Tomcat started on port 8081.” Leave that terminal running while sending API requests to <code>http://localhost:8081</code>. Run the automated suite from <code>backend</code> with <code>.\mvnw.cmd test</code>.</p>
+    <h3>Interview answers to keep ready</h3>
+    <table>
+      <thead><tr><th>Question</th><th>Clear, concise answer</th></tr></thead>
+      <tbody>
+        <tr><td>How is the tenant boundary enforced?</td><td>Each user stores a tenantId. The tenant-user endpoint first checks the caller's role, then checks that a tenant admin requests only their own tenant. A super admin is the explicit cross-tenant exception.</td></tr>
+        <tr><td>Why BCrypt?</td><td>Password hashes are one-way and salted; BCrypt's work factor makes large-scale offline guessing more expensive than a fast general-purpose hash.</td></tr>
+        <tr><td>Why access and refresh tokens?</td><td>The access token is short-lived for normal API calls. A longer-lived refresh token can obtain a new pair without asking the user to sign in again.</td></tr>
+        <tr><td>Why Flyway if JPA can create tables?</td><td>Migration scripts provide versioned, reviewable schema changes. Hibernate is configured not to mutate the real schema.</td></tr>
+        <tr><td>Why stateless security?</td><td>Each request supplies a signed Bearer token. The server does not need to keep a login session in memory.</td></tr>
+        <tr><td>What would you improve next?</td><td>Add explicit USER-denial and invalid-refresh tests; add refresh-token revocation/rotation, onboarding verification and rate limits before production. Review the public self-service tenant/first-admin registration policy.</td></tr>
+      </tbody>
+    </table>
+    <h3>Important scope boundaries / honest caveats</h3>
+    <ul>
+      <li>This is a Phase 1 MVP: no email verification, invitation flow, rate limiting, logout/revocation store or refresh-token rotation is implemented.</li>
+      <li>The first user of a tenant becomes TENANT_ADMIN; tenant creation and the auth route are public at the HTTP matcher level. This supports initial onboarding, but production onboarding should be deliberately gated.</li>
+      <li>Refresh tokens are stateless JWTs; issuing a new pair does not, by itself, revoke an older unexpired refresh token.</li>
+      <li>Tenant CRUD GET/PUT/DELETE currently needs authentication but has no explicit tenant-admin authorization check.</li>
+      <li>The local “open-in-view” warning is not a startup failure. It is a JPA web-layer behavior warning, separate from successful DB/Flyway startup.</li>
+    </ul>
+    <div class="callout good"><strong>One-minute summary:</strong> “I built Cognivault's Phase 1 identity and multitenancy foundation in Spring Boot. PostgreSQL schema is versioned with Flyway; registration uses BCrypt and assigns the first tenant user as admin; login issues typed access and refresh JWTs; a stateless filter authenticates requests; and tenant-user listing applies both role authorization and tenant isolation. I verified the auth flow with tests and confirmed the app connects to PostgreSQL with migrations at version 2.”</div>
+    <p class="small muted">This guide describes the current repository behavior and the observed local verification; it is not a claim that the service is production-hardened.</p>
+    <div class="footer"><span>COGNIVAULT / PHASE 1</span><span>Runbook and interview prep</span></div>
+  </section>
+</main>
+</body>
+</html>

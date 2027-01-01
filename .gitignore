@@ -1,0 +1,16 @@
+# Build output
+**/target/
+**/build/
+*.log
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editor files
+.vscode/
+.idea/
+
+# Generated modernization workspace artifacts
+.github/modernize/

@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: cognivault-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cognivault
+      POSTGRES_USER: cognivault
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD before running Docker Compose}
+    ports:
+      - "5433:5432"
+    volumes:
+      - cognivault_data:/var/lib/postgresql/data
+
+volumes:
+  cognivault_data:
