@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
@@ -23,6 +24,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -119,6 +122,54 @@ class AuthFlowIntegrationTests {
         mockMvc.perform(get("/api/v1/users/me")
                 .header("Authorization", "Bearer not-a-valid-token"))
             .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void documentUploadRequiresAndAcceptsAccessToken() throws Exception {
+        Tenant tenant = createTenant("document-upload");
+        register(tenant.getId(), "upload@first.com");
+        JsonNode tokens = login("upload@first.com", "password123");
+        String accessToken = tokens.get("accessToken").asText();
+        MockMultipartFile emptyFile = new MockMultipartFile(
+            "file",
+            "empty.txt",
+            MediaType.TEXT_PLAIN_VALUE,
+            new byte[0]
+        );
+
+        mockMvc.perform(multipart("/api/v1/documents/upload")
+                .file(emptyFile))
+            .andExpect(status().isUnauthorized());
+
+        mockMvc.perform(multipart("/api/v1/documents/upload")
+                .file(emptyFile)
+                .header("Authorization", "Bearer " + tokens.get("refreshToken").asText()))
+            .andExpect(status().isUnauthorized());
+
+        mockMvc.perform(multipart("/api/v1/documents/upload")
+                .file(emptyFile)
+                .header("Authorization", "Bearer " + accessToken))
+            .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void documentUploadPreflightAllowsBrowserAuthorizationHeader() throws Exception {
+        mockMvc.perform(options("/api/v1/documents/upload")
+                .header("Origin", "http://localhost:3000")
+                .header("Access-Control-Request-Method", "POST")
+                .header(
+                    "Access-Control-Request-Headers",
+                    "authorization,content-type"
+                ))
+            .andExpect(status().isOk())
+            .andExpect(result -> {
+                assertThat(result.getResponse()
+                        .getHeader("Access-Control-Allow-Origin"))
+                    .isEqualTo("http://localhost:3000");
+                assertThat(result.getResponse()
+                        .getHeader("Access-Control-Allow-Headers"))
+                    .containsIgnoringCase("authorization");
+            });
     }
 
     private Role role(String name) {
